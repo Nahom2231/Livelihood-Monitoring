@@ -4,6 +4,7 @@
 [![ASP.NET Core Web API](https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://learn.microsoft.com/aspnet/core)
 [![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
 [![CQRS & Clean Architecture](https://img.shields.io/badge/Architecture-CQRS%20%2F%20Clean-blue?style=for-the-badge)](https://learn.microsoft.com/azure/architecture/patterns/cqrs)
+[![CI](https://github.com/Nahom2231/Livelihood-Monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/Nahom2231/Livelihood-Monitoring/actions)
 [![Entity Framework Core](https://img.shields.io/badge/EF%20Core-Database-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://learn.microsoft.com/ef/core/)
 
 **Livelihood Monitoring System** is an enterprise-grade full-stack platform built to monitor, evaluate, and accelerate socioeconomic empowerment initiatives. Designed using **ASP.NET Core Clean Architecture with CQRS** and a modern **Angular client**, the system manages beneficiary profiles, tracks micro-enterprise financial transactions, sets business goals, and delivers analytical reporting for NGO field officers and program supervisors.
@@ -39,6 +40,22 @@
 ---
 
 ## 🏛️ System Architecture
+
+```mermaid
+graph TD
+    Client["Angular Frontend Client<br/>(Standalone Components, Reactive Forms, Guards)"]
+    API["ASP.NET Core Web API<br/>(Controllers, Middleware & Swagger)"]
+    MediatR["Application Layer (MediatR / CQRS)<br/>Commands, Queries & Handlers"]
+    Domain["Domain Layer<br/>Beneficiaries, Goals, Transactions, CaseNotes"]
+    Infra["Infrastructure Layer<br/>(EF Core, JWT, PasswordHasher, Migrations)"]
+    DB[("PostgreSQL / SQL Server Database")]
+
+    Client -->|HTTPS / REST / JWT| API
+    API -->|Dispatches Requests| MediatR
+    MediatR -->|Enforces Business Rules| Domain
+    MediatR -->|Queries & Persists via DbContext| Infra
+    Infra -->|Data Operations| DB
+```
 
 The project strictly adheres to **Clean Architecture** combined with **CQRS (Command Query Responsibility Segregation)**:
 
